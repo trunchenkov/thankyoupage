@@ -1,0 +1,23 @@
+{
+  "name": "mypulse-thankyou-page",
+  "version": "1.0.0",
+  "description": "MyPulse Thank You Page - A standalone confirmation page for demo bookings",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8000 -c-1",
+    "dev": "npx live-server --port=8000 --no-browser",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "landing-page",
+    "thank-you-page",
+    "mypulse",
+    "confirmation-page"
+  ],
+  "author": "MyPulse Sdn. Bhd.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mypulse/thankyou-page.git"
+  }
+}
