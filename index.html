@@ -38,7 +38,7 @@
             background: linear-gradient(180deg, #0b0b10 0%, #1a1a2e 50%, #16213e 100%);
             background-attachment: fixed;
             min-height: 100vh;
-            padding-top: 70px;
+            padding-top: 40px;
             color: var(--accent-color);
             position: relative;
             overflow-x: hidden;
@@ -63,55 +63,6 @@
         body > * {
             position: relative;
             z-index: 1;
-        }
-
-        /* FOMO Header Bar */
-        .fomo-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 70px;
-            background: linear-gradient(90deg, #6A3EEA 0%, #8A4AF3 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            box-shadow: 0 4px 15px rgba(106, 62, 234, 0.3);
-        }
-
-        .logo-container {
-            position: absolute;
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 1001;
-        }
-
-        .logo-container a {
-            display: block;
-            text-decoration: none;
-        }
-
-        .logo-container img {
-            height: 40px;
-            width: auto;
-            filter: brightness(0) invert(1);
-            transition: transform 0.3s ease;
-            cursor: pointer;
-        }
-
-        .logo-container:hover img {
-            transform: scale(1.05);
-        }
-
-        .fomo-text {
-            color: white;
-            font-weight: 600;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
 
         .container {
@@ -227,22 +178,8 @@
 
         /* Mobile Responsive */
         @media (max-width: 768px) {
-            .fomo-bar {
-                height: 60px;
-            }
-
             body {
-                padding-top: 60px;
-            }
-
-            .fomo-text {
-                font-size: 14px;
-                padding: 0 100px;
-                text-align: center;
-            }
-
-            .logo-container img {
-                height: 32px;
+                padding-top: 30px;
             }
 
             .thank-you-title {
@@ -273,18 +210,6 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3FHDLTK"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-
-    <!-- FOMO Header Bar -->
-    <div class="fomo-bar">
-        <div class="logo-container">
-            <a href="https://www.mypulse.pro/" target="_blank" rel="noopener noreferrer">
-                <img src="front/assets/img/mypulse_logo.svg" alt="MyPulse">
-            </a>
-        </div>
-        <div class="fomo-text">
-            ⚡ Book your demo and get a free expert audit of your Stores
-        </div>
-    </div>
 
     <div class="container">
         <!-- Thank You Page -->
