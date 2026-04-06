@@ -278,7 +278,7 @@
     <div class="fomo-bar">
         <div class="logo-container">
             <a href="https://www.mypulse.pro/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/img/mypulse_logo.svg" alt="MyPulse">
+                <img src="front/assets/img/mypulse_logo.svg" alt="MyPulse">
             </a>
         </div>
         <div class="fomo-text">
@@ -316,6 +316,86 @@
     <script>
         // Set current year
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Capture UTM parameters from URL or sessionStorage
+        function getUTMParameters() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // Try to get UTM parameters from URL first
+            const utmFromUrl = {
+                utm_source: urlParams.get('utm_source') || '',
+                utm_medium: urlParams.get('utm_medium') || '',
+                utm_campaign: urlParams.get('utm_campaign') || ''
+            };
+            
+            // If UTM parameters exist in URL, save them to sessionStorage
+            if (utmFromUrl.utm_source || utmFromUrl.utm_medium || utmFromUrl.utm_campaign) {
+                sessionStorage.setItem('utm_params', JSON.stringify(utmFromUrl));
+                console.log('✅ UTM parameters saved to session:', utmFromUrl);
+                return utmFromUrl;
+            }
+            
+            // If not in URL, try to retrieve from sessionStorage (from previous page)
+            const storedUtm = sessionStorage.getItem('utm_params');
+            if (storedUtm) {
+                const parsedUtm = JSON.parse(storedUtm);
+                console.log('✅ UTM parameters retrieved from session:', parsedUtm);
+                return parsedUtm;
+            }
+            
+            // Try to get from booking data in localStorage
+            const bookingData = localStorage.getItem('myPulseBooking');
+            if (bookingData) {
+                try {
+                    const booking = JSON.parse(bookingData);
+                    if (booking.utm_source || booking.utm_medium || booking.utm_campaign) {
+                        const utmFromBooking = {
+                            utm_source: booking.utm_source || '',
+                            utm_medium: booking.utm_medium || '',
+                            utm_campaign: booking.utm_campaign || ''
+                        };
+                        console.log('✅ UTM parameters retrieved from booking data:', utmFromBooking);
+                        return utmFromBooking;
+                    }
+                } catch (e) {
+                    console.error('Error parsing booking data:', e);
+                }
+            }
+            
+            // No UTM parameters found
+            return {
+                utm_source: '',
+                utm_medium: '',
+                utm_campaign: ''
+            };
+        }
+
+        // Get UTM parameters
+        const utmParams = getUTMParameters();
+
+        // Log UTM parameters for debugging
+        console.log('Thank You Page - UTM Parameters:', utmParams);
+        
+        if (utmParams.utm_source || utmParams.utm_medium || utmParams.utm_campaign) {
+            console.log('%c📊 UTM TRACKING ACTIVE ON THANK YOU PAGE', 'background: #4CAF50; color: white; padding: 5px 10px; border-radius: 3px; font-weight: bold;');
+            console.table(utmParams);
+            
+            // Push UTM data to Google Tag Manager dataLayer
+            if (window.dataLayer) {
+                window.dataLayer.push({
+                    event: 'thank_you_page_view',
+                    utm_source: utmParams.utm_source,
+                    utm_medium: utmParams.utm_medium,
+                    utm_campaign: utmParams.utm_campaign
+                });
+                console.log('✅ UTM pushed to GTM dataLayer');
+            }
+        } else {
+            console.log('%c⚠️ No UTM Parameters on Thank You Page', 'background: #FF9800; color: white; padding: 5px 10px; border-radius: 3px; font-weight: bold;');
+        }
     </script>
+
+    <!-- UTM Parameter Tracking Script -->
+    <script src="utm-tracker.js"></script>
 </body>
 </html>
